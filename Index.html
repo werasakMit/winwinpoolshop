@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    :root { --navy:#082f49; --blue:#0369a1; --aqua:#06b6d4; --ink:#123047; --muted:#5c7283; --line:#d9e6ed; --bg:#eef7fa; --white:#ffffff; --danger:#b42318; --success:#087443; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:linear-gradient(140deg,#edf8fb 0%,#f7fbfd 45%,#e8f5fb 100%); font-family:Arial,'Noto Sans Thai','Sarabun',sans-serif; }
+    .shell { width:min(1180px,calc(100% - 32px)); margin:0 auto; padding:28px 0 42px; }
+    .hero { position:relative; overflow:hidden; border-radius:28px; padding:34px 38px; background:linear-gradient(125deg,#062b45,#075985 52%,#0e9fbd); color:#fff; box-shadow:0 22px 54px rgba(8,47,73,.21); }
+    .hero:before,.hero:after { content:''; position:absolute; border-radius:50%; background:rgba(255,255,255,.10); }
+    .hero:before { width:360px;height:360px;right:-135px;top:-180px; }
+    .hero:after { width:240px;height:240px;left:43%;bottom:-170px; }
+    .hero-inner { position:relative; z-index:1; display:flex; justify-content:space-between; align-items:flex-end; gap:24px; }
+    .eyebrow { margin:0 0 8px; font-size:12px; letter-spacing:1.6px; font-weight:700; opacity:.80; }
+    h1 { margin:0; font-size:clamp(28px,4vw,42px); line-height:1.15; }
+    .hero p { margin:12px 0 0; max-width:680px; color:rgba(255,255,255,.85); line-height:1.7; }
+    .schedule { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; min-width:275px; }
+    .schedule span { text-align:center; padding:12px 8px; font-size:14px; font-weight:700; border:1px solid rgba(255,255,255,.25); border-radius:14px; background:rgba(255,255,255,.14); }
+    .notice { display:none; margin:18px 0 0; padding:13px 16px; border-radius:14px; font-size:14px; }
+    .notice.success { display:block;background:#eaf9f1;color:var(--success);border:1px solid #b9e9ce; }
+    .notice.error { display:block;background:#fff0ee;color:var(--danger);border:1px solid #ffc9c2; }
+    .grid-summary { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:22px 0; }
+    .summary-card { padding:21px; border:1px solid var(--line); border-radius:20px; background:rgba(255,255,255,.92); box-shadow:0 10px 30px rgba(21,74,100,.06); }
+    .summary-card .label { font-size:13px;color:var(--muted); }
+    .summary-card .value { margin-top:8px; color:var(--navy); font-size:31px; line-height:1; font-weight:800; }
+    .summary-card .sub { margin-top:7px; font-size:12px;color:#6a8495; }
+    .panel { border:1px solid var(--line); border-radius:24px; background:var(--white); box-shadow:0 12px 35px rgba(16,74,104,.07); overflow:hidden; margin-top:20px; }
+    .panel-header { padding:22px 26px; display:flex; align-items:center; justify-content:space-between; gap:16px; border-bottom:1px solid var(--line); }
+    .panel-header h2 { margin:0; font-size:21px; }
+    .panel-header p { margin:6px 0 0; color:var(--muted); font-size:13px; }
+    .panel-body { padding:26px; }
+    .form-grid { display:grid; grid-template-columns:repeat(12,1fr); gap:17px; }
+    .field { grid-column:span 4; }
+    .field.wide { grid-column:span 12; }
+    label { display:block; color:#244a60; font-size:13px; font-weight:700; margin:0 0 7px; }
+    input,select,textarea { width:100%; border:1px solid #cddde5; border-radius:13px; padding:12px 13px; background:#fbfeff; color:var(--ink); outline:none; font:inherit; font-size:14px; transition:border .18s, box-shadow .18s, background .18s; }
+    textarea { min-height:126px; line-height:1.6; resize:vertical; }
+    input:focus,select:focus,textarea:focus { border-color:#159fc5; background:#fff; box-shadow:0 0 0 4px rgba(6,182,212,.12); }
+    .form-footer { margin-top:19px; display:flex; gap:12px; justify-content:flex-end; align-items:center; }
+    .helper { margin-right:auto; color:var(--muted); font-size:12px; }
+    button { border:0; cursor:pointer; border-radius:13px; padding:12px 18px; font:inherit; font-size:14px; font-weight:700; transition:transform .18s, box-shadow .18s, opacity .18s; }
+    button:hover { transform:translateY(-2px); }
+    button:disabled { cursor:not-allowed; opacity:.56; transform:none; }
+    .primary { color:#fff; background:linear-gradient(135deg,#087ca2,#06b6d4); box-shadow:0 10px 22px rgba(3,137,175,.22); }
+    .secondary { color:#075a79; background:#e3f7fb; }
+    .search-grid { display:grid; grid-template-columns:1.1fr 1.1fr 1.3fr 2fr auto; gap:12px; align-items:end; }
+    .table-meta { display:flex;justify-content:space-between;align-items:center; gap:12px;margin:19px 0 10px; color:var(--muted);font-size:13px; }
+    .table-wrap { overflow:auto; border:1px solid var(--line); border-radius:16px; }
+    table { width:100%; min-width:810px; border-collapse:collapse; }
+    th { text-align:left; color:#31566d; background:#f2f9fb; font-size:12px; letter-spacing:.1px; padding:13px 14px; white-space:nowrap; }
+    td { padding:14px; border-top:1px solid #e7f0f4; vertical-align:top; font-size:13px; line-height:1.55; }
+    .detail { min-width:290px; white-space:pre-wrap; }
+    .status { display:inline-block; padding:4px 8px; border-radius:999px; color:#075a79; background:#e6f7fa; white-space:nowrap; font-size:11px; font-weight:700; }
+    .empty { padding:34px 18px; text-align:center;color:var(--muted); }
+    .loader { display:none; position:fixed; inset:0; z-index:20; background:rgba(5,31,46,.28); backdrop-filter:blur(2px); align-items:center;justify-content:center; }
+    .loader.show { display:flex; }
+    .loader-box { padding:20px 24px; border-radius:18px; background:#fff; box-shadow:0 18px 42px rgba(0,0,0,.16); font-size:14px; font-weight:700; }
+    .dot { display:inline-block; width:9px; height:9px; margin-right:8px; border-radius:50%; background:#06b6d4; animation:pulse .9s infinite alternate; }
+    @keyframes pulse { to { transform:scale(.55); opacity:.35; } }
+    @media(max-width:850px) { .hero { padding:28px 24px; }.hero-inner { align-items:flex-start; flex-direction:column; }.schedule { width:100%; }.grid-summary { grid-template-columns:1fr; }.field { grid-column:span 6; }.search-grid { grid-template-columns:repeat(2,1fr); }.search-grid .keyword { grid-column:span 2; }.search-grid .search-action { grid-column:span 2; } }
+    @media(max-width:560px) { .shell{width:min(100% - 20px,1180px);padding-top:10px}.hero{border-radius:21px}.panel{border-radius:20px}.panel-header,.panel-body{padding:19px}.field{grid-column:span 12}.form-footer{align-items:stretch;flex-direction:column}.helper{margin:0}.form-footer button{width:100%}.search-grid{grid-template-columns:1fr}.search-grid .keyword,.search-grid .search-action{grid-column:auto}.schedule span{padding:10px 3px;font-size:13px} }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <p class="eyebrow">WINWIN ENGINEERING SUPPLY · IT OPERATIONS</p>
+          <h1>ระบบรายงานการทำงาน IT</h1>
+          <p>บันทึกงานรายวัน ค้นหาข้อมูลย้อนหลัง และสรุปงานส่งเข้ากลุ่ม LINE IT_timework ตามรอบเวลาทำการ</p>
+        </div>
+        <div class="schedule" aria-label="รอบส่งรายงาน">
+          <span>09:00 น.</span><span>11:00 น.</span><span>14:00 น.</span><span>16:00 น.</span>
+        </div>
+      </div>
+    </section>
+
+    <div id="notice" class="notice" role="status"></div>
+
+    <section class="grid-summary">
+      <article class="summary-card"><div class="label">วันที่เลือกดู</div><div id="summaryDate" class="value" style="font-size:22px">-</div><div class="sub">ข้อมูลใน Google Sheet</div></article>
+      <article class="summary-card"><div class="label">รายการงานวันนี้</div><div id="summaryTotal" class="value">0</div><div class="sub">รวมงานที่บันทึกทั้งหมด</div></article>
+      <article class="summary-card"><div class="label">ผู้รายงาน</div><div id="summaryUsers" class="value">0</div><div id="lineState" class="sub">กำลังตรวจสอบการเชื่อมต่อ LINE</div></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header"><div><h2>บันทึกรายงานการทำงาน</h2><p>เวลาเริ่มต้นเป็นเวลาปัจจุบัน สามารถแก้ไขได้ก่อนบันทึก</p></div></div>
+      <div class="panel-body">
+        <form id="reportForm">
+          <div class="form-grid">
+            <div class="field"><label for="userName">ชื่อผู้ใช้งาน</label><input id="userName" name="userName" list="userList" placeholder="เช่น วีระศักดิ์" required><datalist id="userList"></datalist></div>
+            <div class="field"><label for="workDate">วันที่ทำงาน</label><input id="workDate" name="workDate" type="date" required></div>
+            <div class="field"><label for="workTime">เวลา</label><input id="workTime" name="workTime" type="time" required></div>
+            <div class="field wide"><label for="detail">รายละเอียดการทำงาน</label><textarea id="detail" name="detail" placeholder="ระบุงานที่ทำ สถานะงาน ปัญหาที่พบ หรือสิ่งที่ต้องดำเนินการต่อ" required></textarea></div>
+          </div>
+          <div class="form-footer"><span class="helper">ระบบเก็บข้อมูลลง Google Sheet และนำไปสรุปส่ง LINE ตามรอบเวลา</span><button id="resetBtn" class="secondary" type="button">ล้างข้อมูล</button><button id="submitBtn" class="primary" type="submit">บันทึกรายงาน</button></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header"><div><h2>ค้นหารายงานการทำงาน</h2><p>กรองตามช่วงวันที่ ผู้รายงาน หรือข้อความในรายละเอียดงาน</p></div><button id="todayBtn" class="secondary" type="button">ดูงานวันนี้</button></div>
+      <div class="panel-body">
+        <form id="searchForm" class="search-grid">
+          <div><label for="startDate">วันที่เริ่มต้น</label><input id="startDate" type="date"></div>
+          <div><label for="endDate">วันที่สิ้นสุด</label><input id="endDate" type="date"></div>
+          <div><label for="searchUser">ชื่อผู้ใช้งาน</label><select id="searchUser"><option value="">ทั้งหมด</option></select></div>
+          <div class="keyword"><label for="keyword">คำค้น</label><input id="keyword" placeholder="ค้นหาจากชื่อหรือรายละเอียดงาน"></div>
+          <div class="search-action"><button class="primary" type="submit">ค้นหา</button></div>
+        </form>
+        <div class="table-meta"><span id="resultCount">ยังไม่ได้ค้นหา</span><span>แสดงสูงสุด 1,000 รายการ</span></div>
+        <div class="table-wrap"><table><thead><tr><th>วันที่</th><th>เวลา</th><th>ผู้รายงาน</th><th>รายละเอียดการทำงาน</th><th>สถานะ LINE</th></tr></thead><tbody id="resultBody"><tr><td colspan="5" class="empty">กำลังโหลดข้อมูล</td></tr></tbody></table></div>
+      </div>
+    </section>
+  </main>
+  <div id="loader" class="loader"><div class="loader-box"><span class="dot"></span><span id="loaderText">กำลังดำเนินการ</span></div></div>
+
+<script>
+  const $ = (selector) => document.querySelector(selector);
+  let appData = { today:'', nowTime:'', users:[] };
+
+  function showLoader(text) { $('#loaderText').textContent = text || 'กำลังดำเนินการ'; $('#loader').classList.add('show'); }
+  function hideLoader() { $('#loader').classList.remove('show'); }
+  function escapeHtml(value) { return String(value ?? '').replace(/[&<>'"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#039;','"':'&quot;' })[c]); }
+  function showNotice(message, type='success') { const box=$('#notice'); box.textContent=message; box.className='notice '+type; window.scrollTo({ top:0, behavior:'smooth' }); setTimeout(()=>box.className='notice',5000); }
+  function setUserOptions(users) { const list=$('#userList'), select=$('#searchUser'); list.innerHTML=''; select.innerHTML='<option value="">ทั้งหมด</option>'; users.forEach(name => { const option=document.createElement('option'); option.value=name; list.appendChild(option.cloneNode(true)); select.appendChild(option); }); }
+  function dateText(dateString) { if (!dateString) return '-'; const p=dateString.split('-'); return p.length===3 ? p[2]+'/'+p[1]+'/'+p[0] : dateString; }
+
+  function renderRows(rows) {
+    $('#resultCount').textContent = 'พบ ' + rows.length + ' รายการ';
+    if (!rows.length) { $('#resultBody').innerHTML='<tr><td colspan="5" class="empty">ไม่พบข้อมูลตามเงื่อนไขที่ค้นหา</td></tr>'; return; }
+    $('#resultBody').innerHTML=rows.map(row=>`<tr><td>${escapeHtml(dateText(row.workDate))}</td><td>${escapeHtml(row.workTime)}</td><td>${escapeHtml(row.userName)}</td><td class="detail">${escapeHtml(row.detail)}</td><td><span class="status">${escapeHtml(row.lineStatus || 'รอส่งสรุป LINE')}</span></td></tr>`).join('');
+  }
+
+  function updateSummary(date) {
+    google.script.run
+      .withSuccessHandler(data => { $('#summaryDate').textContent=dateText(data.date); $('#summaryTotal').textContent=data.total; $('#summaryUsers').textContent=data.userCount; })
+      .withFailureHandler(error => showNotice(error.message || 'โหลดสรุปไม่สำเร็จ','error'))
+      .getDailySummary(date);
+  }
+
+  function runSearch() {
+    const filters = { startDate:$('#startDate').value, endDate:$('#endDate').value, userName:$('#searchUser').value, keyword:$('#keyword').value };
+    showLoader('กำลังค้นหารายงาน');
+    google.script.run
+      .withSuccessHandler(rows => { hideLoader(); renderRows(rows); })
+      .withFailureHandler(error => { hideLoader(); showNotice(error.message || 'ค้นหาข้อมูลไม่สำเร็จ','error'); })
+      .searchReports(filters);
+  }
+
+  function refreshUsers() {
+    google.script.run.withSuccessHandler(data => { appData.users=data.users; setUserOptions(data.users); }).getAppData();
+  }
+
+  $('#reportForm').addEventListener('submit', event => {
+    event.preventDefault();
+    const form = Object.fromEntries(new FormData(event.currentTarget).entries());
+    showLoader('กำลังบันทึกรายงาน'); $('#submitBtn').disabled=true;
+    google.script.run
+      .withSuccessHandler(result => { hideLoader(); $('#submitBtn').disabled=false; showNotice(result.message); $('#detail').value=''; $('#workTime').value=new Date().toTimeString().slice(0,5); refreshUsers(); updateSummary($('#workDate').value); $('#startDate').value=$('#workDate').value; $('#endDate').value=$('#workDate').value; runSearch(); })
+      .withFailureHandler(error => { hideLoader(); $('#submitBtn').disabled=false; showNotice(error.message || 'บันทึกข้อมูลไม่สำเร็จ','error'); })
+      .submitReport(form);
+  });
+
+  $('#resetBtn').addEventListener('click',()=> { $('#reportForm').reset(); $('#workDate').value=appData.today; $('#workTime').value=new Date().toTimeString().slice(0,5); });
+  $('#searchForm').addEventListener('submit', event=>{ event.preventDefault(); runSearch(); });
+  $('#todayBtn').addEventListener('click',()=> { $('#startDate').value=appData.today; $('#endDate').value=appData.today; $('#searchUser').value=''; $('#keyword').value=''; updateSummary(appData.today); runSearch(); });
+
+  function init(data) {
+    appData=data;
+    $('#workDate').value=data.today; $('#workTime').value=data.nowTime; $('#startDate').value=data.today; $('#endDate').value=data.today;
+    $('#lineState').textContent=data.lineConfigured ? 'LINE พร้อมส่งรายงานตามรอบ' : 'ยังไม่ได้ตั้งค่า LINE';
+    setUserOptions(data.users || []); updateSummary(data.today); runSearch();
+  }
+  showLoader('กำลังเปิดระบบ');
+  google.script.run.withSuccessHandler(data=>{hideLoader();init(data);}).withFailureHandler(error=>{hideLoader();showNotice(error.message || 'เปิดระบบไม่สำเร็จ','error');}).getAppData();
+</script>
+</body>
+</html>
